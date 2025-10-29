@@ -1,0 +1,35 @@
+
+class MinStack {
+private:
+    stack<int> myStack;
+
+public:
+    MinStack() {}
+
+    void push(int val) {
+        myStack.push(val);
+    }
+    
+    void pop() {
+        if (!myStack.empty())
+            myStack.pop();
+    }
+    
+    int top() {
+        return myStack.top();
+    }
+    
+    int getMin()
+     {
+        stack<int> temp = myStack;
+        int minVal = INT_MAX;
+
+        while (!temp.empty()) {
+            if (temp.top() < minVal)
+                minVal = temp.top();
+            temp.pop();
+        }
+
+        return minVal;
+    }
+};
